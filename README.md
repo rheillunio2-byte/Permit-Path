@@ -1,363 +1,119 @@
- <!-- README.md -->
-
 <div align="center">
 
-<!-- UNIQUE ANIMATED HEADER -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=220&color=0:102B24,50:1E493A,100:B99A5B&text=PERMITPATH&fontColor=F8F5EC&fontSize=58&fontAlignY=42&desc=Your%20Business.%20Your%20Path.%20Your%20Progress.&descAlignY=65&descSize=16&animation=fadeIn" width="100%" />
+# PermitPath
 
-<img src="https://readme-typing-svg.demolab.com?font=Playfair+Display&weight=500&size=22&duration=3000&pause=1000&color=B99A5B&center=true&vCenter=true&width=700&lines=Start+with+Clarity.;Stay+Organized.+Stay+Compliant.;Every+Business+Has+a+Path.;Make+Your+Next+Step+Simpler." alt="Animated typing introduction" />
+**Plan. Prepare. Register. Comply. Grow.**
 
-<br/>
+A source-backed guide to Philippine business permits, registrations and renewals.
 
-**A smarter, simpler way to navigate business registration and permit requirements.**
-
-<br/>
-
-[![HTML5](https://img.shields.io/badge/HTML5-Structure-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![License](https://img.shields.io/badge/License-MIT-B99A5B?style=for-the-badge)](https://github.com/rheillunio2-byte/Permit-Path?tab=MIT-1-ov-file)
-[![Status](https://img.shields.io/badge/Status-Prototype-1E493A?style=for-the-badge)](#)
-
-<br/>
-
-[Overview](#-overview) •
-[Features](#-features) •
-[Preview](#-application-preview) •
-[Installation](#-installation) •
-[Contributing](#-contributing) •
-[License](#-license)
+HTML5 · CSS3 · Vanilla JavaScript · No build step · No backend · MIT
 
 </div>
 
----
-
-## 🌿 Overview
-
-**PermitPath** is a business permit and registration assistance platform concept designed to help entrepreneurs and business owners better understand, organize, and track their business compliance journey.
-
-Starting and maintaining a business involves different requirements, documents, applications, and renewal deadlines. These processes can become confusing, especially for first-time business owners.
-
-PermitPath aims to make that experience more manageable through a clean, organized, and user-friendly interface.
-
-Instead of navigating scattered information, users can explore business requirements, organize important documents, monitor application progress, and keep track of upcoming renewals in one place.
-
-Built around a modern and professional design, PermitPath combines practical dashboard features with a simple workflow that helps users move forward with greater clarity.
-
-### ✨ Our Goal
-
-To make business registration and permit compliance easier to understand, easier to organize, and less overwhelming for entrepreneurs.
-
-> **PLAN. PREPARE. REGISTER. GROW.**
-
----
-
-## 📸 Application Preview
+> **PermitPath is a preparation guide, not a government agency and not a legal determination.** It cannot file anything for you or read live government systems. Always confirm current requirements with the issuing agency and your LGU.
 
 <div align="center">
-
-### Dashboard Overview
-
-<img src="images/Overview.PNG" width="90%" alt="PermitPath Dashboard Overview"/>
-
-*An organized dashboard for monitoring business registration and compliance progress.*
-
-<br/>
-
-### Application
-
-<img src="images/Application.PNG" width="90%" alt="PermitPath Application Interface"/>
-
-*Keep track of business application information and progress.*
-
-<br/>
-
-### Permit Requirements
-
-<img src="images/Requirements.PNG" width="90%" alt="PermitPath Requirements Interface"/>
-
-*Explore and organize the requirements associated with business permits.*
-
-<br/>
-
-### Document Management
-
-<img src="images/Documents.PNG" width="90%" alt="PermitPath Document Management"/>
-
-*Keep important business documents organized and accessible.*
-
-<br/>
-
-### Renewals and Reminders
-
-<img src="images/Renewals and Reminders.PNG" width="90%" alt="PermitPath Renewals and Reminders"/>
-
-*Monitor renewal schedules and important compliance deadlines.*
-
-<br/>
-
-### Ask Permit
-
-<img src="images/Ask Permit.PNG" width="90%" alt="PermitPath Ask Permit Interface"/>
-
-*Get helpful guidance through the Ask Permit interface.*
-
+<img src="images/01-welcome.png" width="92%" alt="PermitPath welcome page"/>
 </div>
 
----
+## What it does
 
-## 🚀 Features
-
-PermitPath brings together essential tools and interface elements to support a more organized business compliance experience.
-
-### 📊 1. Dashboard Overview
-
-- View important business information in one place.
-- Monitor application and compliance progress.
-- Access essential platform sections quickly.
-- Keep track of important business activities.
-
-### 📝 2. Business Application
-
-- Organize business application information.
-- Follow the application workflow.
-- Review relevant business details.
-- Keep application-related information accessible.
-
-### 📋 3. Permit Requirements
-
-- Browse business permit requirements.
-- Review the documents associated with different processes.
-- Organize requirements before proceeding with applications.
-- Make preparation more structured and understandable.
-
-### 📁 4. Document Management
-
-- Organize important business documents.
-- Keep track of document-related information.
-- Make document management more convenient.
-- Maintain a more structured compliance workspace.
-
-### 🔔 5. Renewals and Reminders
-
-- Monitor upcoming permit renewals.
-- Keep important deadlines visible.
-- Organize renewal-related information.
-- Help reduce the chances of overlooking important dates.
-
-### 💬 6. Ask Permit
-
-- Explore a dedicated assistance interface.
-- Get predefined guidance and explanations.
-- Make common business compliance topics easier to understand.
-- Provide a convenient starting point when users need help navigating the platform.
-
-**Note:** Ask Permit currently uses predefined/demo guidance. It is not a live AI-powered service.
-
-### 🎨 7. Premium User Interface
-
-- Modern forest-green, warm ivory, and champagne-gold color palette.
-- Clean and professional dashboard layout.
-- Animated visual elements and refined transitions.
-- Image-based sections and elegant presentation.
-- Interactive hover effects.
-- Responsive layout for different screen sizes.
-- Reduced-motion support for users who prefer fewer animations.
-
----
-
-## 🛠️ Built With
-
-PermitPath uses standard front-end web technologies.
-
-| Technology | Purpose |
+| Area | What you get |
 |---|---|
-| HTML5 | Application structure and content |
-| CSS3 | Styling, animations, layout, and responsiveness |
-| JavaScript | Interactive components and application behavior |
-| Local Storage | Saving supported prototype data in the browser |
-| Unsplash Images | Remote photography used in selected visual sections |
-
-### Technology Highlights
-
-- No backend server is required for the current prototype.
-- No API keys are required for the current implementation.
-- No npm installation is required.
-- The application can be opened using a local development server or browser.
-
----
-
-## 📦 Installation
-
-Follow these steps to run PermitPath locally.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/rheillunio2-byte/Permit-Path.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
-cd Permit-Path
-```
-
-### 3. Open the Project
-
-You can open the project folder using Visual Studio Code.
-
-### 4. Run the Application
-
-Recommended: use the **Live Server** extension in Visual Studio Code.
-
-1. Open `index.html`.
-2. Right-click inside the editor.
-3. Select **Open with Live Server**.
-4. PermitPath will open in your browser.
-
-Alternatively, open `index.html` directly in a modern web browser.
-
----
-
-## 📂 Project Structure
-
-The project follows a simple and organized front-end structure.
-
-```text
-Permit-Path/
-│
-├── index.html
-├── styles.css
-├── app.js
-│
-├── assets/
-│   └── (Project assets)
-│
-├── images/
-│   ├── Application.PNG
-│   ├── Ask Permit.PNG
-│   ├── Documents.PNG
-│   ├── Overview.PNG
-│   ├── Renewals and Reminders.PNG
-│   └── Requirements.PNG
-│
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── .gitignore
-```
-
----
-
-## 💡 Why PermitPath?
-
-Business registration and permit compliance can involve multiple steps, documents, and deadlines.
-
-For new entrepreneurs, understanding where to begin can be challenging. For existing business owners, keeping everything organized can become another responsibility.
-
-PermitPath was designed around a simple idea:
-
-**Business owners should have a clearer way to organize their next steps.**
-
-By bringing essential information and organizational tools into one interface, PermitPath aims to make the business compliance experience more approachable.
-
-It focuses on:
-
-- **Clarity** — Present information in an organized and understandable way.
-- **Accessibility** — Make important sections easy to find.
-- **Organization** — Keep applications, documents, and renewals together.
-- **Convenience** — Provide a central place to manage supported prototype information.
-- **Simplicity** — Reduce unnecessary complexity through a straightforward interface.
-
----
-
-## 🗺️ Future Improvements
-
-PermitPath is a prototype with room for further development.
-
-Potential improvements include:
-
-- [ ] Real-time business permit requirement information.
-- [ ] Integration with relevant government services and agencies.
-- [ ] User accounts and secure authentication.
-- [ ] Cloud-based document storage.
-- [ ] Actual application submission and status tracking.
-- [ ] Automated renewal notifications.
-- [ ] Live AI-powered business permit assistance.
-- [ ] More comprehensive business registration guides.
-- [ ] Location-specific requirements for different Philippine cities and municipalities.
-- [ ] Improved accessibility and multilingual support.
-
-These improvements are planned possibilities and are not necessarily available in the current version.
-
----
-
-## 🤝 Contributing
-
-Contributions, suggestions, and improvements are welcome!
-
-If you would like to contribute to PermitPath, please read the [CONTRIBUTING.md](CONTRIBUTING.md) file before submitting changes.
-
-You can contribute by:
-
-- Reporting bugs.
-- Suggesting new features.
-- Improving the user interface.
-- Enhancing accessibility.
-- Improving documentation.
-- Submitting code improvements.
-
-### Basic Contribution Workflow
-
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Test your changes locally.
-5. Commit your updates.
-6. Submit a pull request.
-
----
-
-## 📄 License
-
-PermitPath is distributed under the **MIT License**.
-
-See the [LICENSE](https://github.com/rheillunio2-byte/Permit-Path?tab=MIT-1-ov-file) file for more information.
-
----
-
-## 👨‍💻 Developer
+| **Permit Finder** | A short conditional questionnaire (location, structure, industry, operations, food, hazards, employees, premises) that builds a roadmap. Every item shows **why** it appears and a confidence label (Commonly required, May apply, Confirm with agency). Edit answers and regenerate any time. |
+| **Permit directory** | 46 records across DTI/SEC/CDA, LGU permits, BIR, BFP, health, DENR-EMB, FDA, DOH, DOT, LTFRB/LTO, education, financial regulators, NTC, SSS/PhilHealth/Pag-IBIG, DOLE and incentives (BMBE, BOI, PEZA). Each has a 16-part guide: overview, who needs it, documents, step timeline, fees and timing *only if officially published*, renewal, common mistakes, sources, last-verified date. |
+| **Local guide** | Cagayan de Oro City, labeled separately from national rules. The structure supports adding more LGUs (`data/src/<lgu>.json`). |
+| **Dashboard** | Profile, compliance journey, status breakdown, next steps, upcoming dates, expired items, document health, activity. Nothing is marked complete until *you* record it. |
+| **Application tracker** | Create applications per permit with reference numbers, submission/follow-up/inspection/approval/expiry dates, notes, deficiencies and attached documents; archive when done. Clearly **user-maintained**. |
+| **Document center and vault** | Searchable list of commonly requested documents (what it proves, where to get it, which permits ask for it), reusable checklist, and a private vault with upload, preview, category, expiry tracking and permit association. |
+| **Renewals** | Official-vs-your-own reminder distinction, list and calendar views, custom lead times, `.ics` export, opt-in browser notifications. |
+| **Ask Permit** | A **rule-based** guide (labeled as such, not an AI model) that answers from the permit records, cites official sources, says whether guidance is national or local, asks follow-ups and declines to guess. |
+| **Global search** | Press `/` or `Ctrl/Cmd+K`. Searches permits, agencies, documents, industries and local guides with synonym matching. |
+| **Design** | Forest/ivory/champagne identity, light and dark themes, staggered entrances, animated progress, `prefers-reduced-motion` support, keyboard-accessible modals, responsive down to phones. |
 
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=soft&color=0:102B24,100:1E493A&height=110&section=header&text=Built%20with%20Purpose&fontSize=28&fontColor=F8F5EC&animation=fadeIn" width="100%"/>
-
-### Rheil Evans T. Lunio
-
-**Developer & Creator of PermitPath**
-
-[![GitHub](https://img.shields.io/badge/GitHub-@rheillunio2--byte-181717?style=for-the-badge&logo=github)](https://github.com/rheillunio2-byte)
-
-[Visit the Repository](https://github.com/rheillunio2-byte/Permit-Path)
-
+<img src="images/02-dashboard.png" width="46%" alt="Dashboard"/> <img src="images/03-roadmap.png" width="46%" alt="Roadmap"/>
+<img src="images/04-directory.png" width="46%" alt="Directory"/> <img src="images/05-permit-guide.png" width="46%" alt="Permit guide"/>
+<img src="images/06-local-guide-cdo.png" width="46%" alt="Cagayan de Oro local guide"/> <img src="images/08-reminders-dark.png" width="46%" alt="Renewals, dark mode"/>
 </div>
 
----
+(Screenshots use the clearly labeled demo workspace.)
 
-<div align="center">
+## Run it
 
-<!-- UNIQUE ANIMATED FOOTER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:102B24,50:1E493A,100:B99A5B&height=170&section=footer&text=Your%20Business%20Has%20a%20Path.&fontSize=27&fontColor=F8F5EC&animation=fadeIn&fontAlignY=65" width="100%"/>
+No install is needed. It is a static site.
 
-**PLAN • PREPARE • REGISTER • GROW**
+```bash
+cd PermitPath
+npx serve .          # or: python3 -m http.server 8000
+```
 
-*Making business compliance a clearer journey.*
+Open the printed address. Opening `index.html` directly also works in most browsers; serving over HTTP is recommended (IndexedDB, notifications).
 
-<br/>
+## Project structure
 
-⭐ If you find PermitPath interesting, consider giving the repository a star!
+```
+PermitPath/
+  index.html          app shell, icon sprite, search palette, Ask Permit drawer
+  app.js              router, navigation, theme, search UI, assistant UI
+  styles.css          design system (tokens, components, motion, dark mode, print)
+  js/
+    logic.js          pure: statuses, reminders, progress, expiry (unit-tested)
+    roadmap.js        pure: questions, conditional rules, roadmap generation
+    search.js         pure: index, ranking, directory filters
+    assistant.js      pure: rule-based answers with citations
+    ics.js            pure: calendar export
+    core.js           storage, IndexedDB file store, modal, toast, shared UI helpers
+    views-*.js        page views (home/dashboard, wizard/roadmap, directory, manage)
+  data/
+    src/*.json        EDIT HERE: permits, agencies, documents, industries, cdo, SCHEMA.md
+    build.mjs         merges src -> permits.js (browser) + permits.json (tests)
+    permits.js        generated
+  tests/              unit, end-to-end and link-check scripts
+  vercel.json         headers for static hosting
+```
 
-</div>
+## Permit data and source methodology
 
-<!-- End of README.md -->
+Read `data/src/SCHEMA.md` before editing data. Rules the data follows:
+
+1. Official agency sources first (`.gov.ph`, agency sites). Blogs and commercial guides are not sources.
+2. Fees, processing times, form numbers, exemptions and legal citations are **`null` unless an official page supports them**. Nothing is invented; the UI then says "Confirm current requirements with the issuing agency."
+3. Every record carries `verification` (`verified` / `partial` / `unverified`), `lastVerified`, and a source list with a per-link status (`ok` / `unreachable` / `unverified`). The UI shows these.
+4. Local rules live in separate LGU files and are never applied to other cities.
+
+To update a permit: edit its JSON in `data/src/`, then `npm run build:data` (or `node data/build.mjs`). The build fails on duplicate ids, broken `related` links, records without sources, and documents that reference unknown permits.
+
+**Current state of the data (generated 2026-11-30):** 46 permit records; 5 verified, 30 partly verified, 11 flagged unverified. Partly verified means the structure is well known but not every detail was confirmed on an official page. Treat all records as a starting point and verify with the agency.
+
+## Testing
+
+```bash
+node data/build.mjs && node --test tests/unit.test.mjs     # 17 unit tests, no dependencies
+npm i -D playwright && npx playwright install chromium      # once, for e2e
+node tests/e2e.mjs                                          # 14 browser checks
+node tests/check-links.mjs                                  # run locally: checks every source URL
+```
+
+Covered: data integrity, conditional rules (an online seller is not told it needs an ECC or wastewater permit; employer items appear only with employees), search, filters, reminders, ICS, assistant citations and refusals, all routes, wizard to roadmap, application create/persist, document upload/delete, demo-data separation, focus trap, theme persistence, mobile overflow and reduced motion.
+
+## Privacy and storage
+
+All data stays in your browser: `localStorage` for records, `IndexedDB` for uploaded files. **Nothing is uploaded and there is no cloud sync or login.** Clearing site data or switching browsers loses it. Use a private device for sensitive documents. Demo data lives in a separate namespace and is labeled everywhere.
+
+## Deployment (Vercel)
+
+Import the repo, and set **Root Directory** to `PermitPath`. Framework preset: *Other*. No build command, output directory `.`. No environment variables are required.
+
+## Known limitations
+
+- No government integration: application statuses are what you enter.
+- No accounts, cloud storage or sync. A Supabase backend (auth, private storage with row-level security, per-user business profiles) is the natural next step; it would need `SUPABASE_URL` and `SUPABASE_ANON_KEY` configured and is intentionally not required today.
+- Ask Permit is rule-based and limited to the permit records. It is not an AI model. A real model would need a server-side key and retrieval over these records with required citations.
+- Only Cagayan de Oro City has a local guide. Its Citizen's Charter details, fees and processing times could not be confirmed from official pages and are marked as such.
+- 11 records are flagged unverified and many official links were unreachable during research; each is marked in the UI. Run `check-links.mjs` periodically.
+- Fonts load from Google Fonts; sample photos load from Unsplash. The app degrades gracefully if either is blocked.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed, see [LICENSE](LICENSE).
