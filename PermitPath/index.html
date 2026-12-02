@@ -1,152 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10251f" />
-  <title>PermitPath — Your business, cleared for takeoff</title>
+  <meta name="description" content="PermitPath helps Filipino entrepreneurs understand which business permits and registrations may apply, how to apply, and when to renew. A preparation guide, not a government agency." />
+  <title>PermitPath: Philippine business permits and registration guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2310251f'/%3E%3Cpath d='M7 27.5 18 6l11 21.5h-7.1L18 19l-3.9 8.5H7Z' fill='%23f4efe2'/%3E%3Cpath d='M18 25.5h11' stroke='%23d9b878' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () { try { var t = JSON.parse(localStorage.getItem('permitpath_v2_theme')); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch (e) { } })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="PermitPath home">
-        <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 27.5 18 6l11 21.5h-7.1L18 19l-3.9 8.5H7Z" fill="currentColor"/><path d="M18 25.5h11" stroke="#d8b879" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-        <span>permit<span>path</span></span>
+  <a class="skip-link" href="#view">Skip to main content</a>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M19 19v2H6a2 2 0 0 1-2-2"/><path d="M9 8h6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15L6 17Z"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-bldg" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M8 9h1M8 13h1M8 17h1M16 12h1M16 16h1"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 12 16-8-5 16-3-6-8-2Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3M7 14h10v7H7v-7Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#/home" aria-label="PermitPath home">
+        <span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 27.5 18 6l11 21.5h-7.1L18 19l-3.9 8.5H7Z" fill="currentColor"/><path d="M18 25.5h11" stroke="#d9b878" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-word">permit<span>path</span></span>
       </a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
-        <button class="nav-item" data-view="checklist"><span class="nav-icon">☷</span> Requirements</button>
-        <button class="nav-item" data-view="applications"><span class="nav-icon">◷</span> Applications <span class="nav-count" id="applicationNavCount">3</span></button>
-        <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span> Documents</button>
-        <button class="nav-item" data-view="reminders"><span class="nav-icon">♧</span> Renewals & reminders</button>
+      <nav class="main-nav" aria-label="Main navigation" id="mainNav">
+        <div class="nav-group">Start</div>
+        <a class="nav-item" href="#/home" data-route="home"><svg aria-hidden="true"><use href="#i-home"/></svg>Welcome</a>
+        <a class="nav-item" href="#/wizard" data-route="wizard roadmap"><svg aria-hidden="true"><use href="#i-compass"/></svg>Permit Finder</a>
+        <div class="nav-group">Learn</div>
+        <a class="nav-item" href="#/directory" data-route="directory permit"><svg aria-hidden="true"><use href="#i-book"/></svg>Directory</a>
+        <a class="nav-item" href="#/location" data-route="location"><svg aria-hidden="true"><use href="#i-pin"/></svg>Local guide</a>
+        <a class="nav-item" href="#/agencies" data-route="agencies"><svg aria-hidden="true"><use href="#i-bank"/></svg>Agencies</a>
+        <div class="nav-group">Manage</div>
+        <a class="nav-item" href="#/dashboard" data-route="dashboard"><svg aria-hidden="true"><use href="#i-grid"/></svg>Dashboard</a>
+        <a class="nav-item" href="#/applications" data-route="applications"><svg aria-hidden="true"><use href="#i-clip"/></svg>Applications <span class="nav-count" id="navApps" hidden></span></a>
+        <a class="nav-item" href="#/documents" data-route="documents doc-center"><svg aria-hidden="true"><use href="#i-folder"/></svg>Documents <span class="nav-count warn" id="navDocs" hidden></span></a>
+        <a class="nav-item" href="#/reminders" data-route="reminders"><svg aria-hidden="true"><use href="#i-bell"/></svg>Renewals <span class="nav-count warn" id="navRem" hidden></span></a>
+        <div class="nav-group">Trust</div>
+        <a class="nav-item" href="#/sources" data-route="sources"><svg aria-hidden="true"><use href="#i-shield"/></svg>Sources and accuracy</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card">
-          <div class="help-spark">✳</div>
           <strong>Need a little clarity?</strong>
-          <p>Ask the PermitPath guide to explain a requirement in plain language.</p>
-          <button class="help-link" data-open-assistant>Ask the guide <span>↗</span></button>
+          <p>Ask Permit explains a requirement in plain language, with official sources.</p>
+          <button class="help-link" type="button" data-open-assistant>Ask Permit <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <div class="profile">
-          <div class="avatar">JL</div>
-          <div class="profile-copy"><strong>Jamie Lim</strong><span>Starter workspace</span></div>
-          <button class="more-button" aria-label="Profile options">•••</button>
-        </div>
+        <p class="side-note">PermitPath is a preparation guide. It is not a government agency and does not file anything for you.</p>
       </div>
     </aside>
+    <div class="scrim-nav" id="navScrim" hidden></div>
 
-    <main class="main-content">
+    <div class="main-col">
+      <div class="mode-banner" id="modeBanner" hidden role="status"></div>
       <header class="topbar">
-        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <button class="iconbtn only-mobile" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button class="search-trigger" id="searchBtn" type="button" aria-label="Search permits, agencies, documents and local guides" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#i-search"/></svg><span>Search permits, agencies, documents</span><kbd>/</kbd>
+        </button>
         <div class="top-actions">
-          <span class="location-pill"><span class="pin">⌖</span> Cagayan de Oro, PH <span class="chevron">⌄</span></span>
-          <button class="icon-button" id="topReminderBtn" aria-label="View reminders">♧<i></i></button>
-          <div class="avatar small">JL</div>
+          <button class="pill-btn" id="locBtn" type="button" aria-label="Change location"><svg aria-hidden="true"><use href="#i-pin"/></svg><span id="locText">Set location</span></button>
+          <button class="iconbtn" id="bellBtn" type="button" aria-label="Open renewals and reminders"><svg aria-hidden="true"><use href="#i-bell"/></svg><i class="dot" id="bellDot" hidden></i></button>
+          <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+          <button class="btn btn-sm btn-ask" type="button" data-open-assistant><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Ask Permit</span></button>
         </div>
       </header>
 
-      <section class="view active" id="overviewView">
-        <div class="hero">
-          <div class="hero-content">
-            <div class="eyebrow light"><span></span> YOUR COMPLIANCE, IN ONE PLACE</div>
-            <h1>Good morning, Jamie.<br><em>Let's get business</em> moving.</h1>
-            <p>Clarity for every form, filing, and next step. Your path to staying compliant starts here.</p>
-            <button class="button button-gold" data-view-target="checklist">View my requirements <span>→</span></button>
-          </div>
-          <div class="hero-note"><span class="note-icon">✳</span><span><b>A clearer way forward</b><small>One step at a time. No guesswork.</small></span></div>
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hero-photo hero-photo-main"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=85" alt=""/><span>BUILT FOR YOUR NEXT CHAPTER</span></div>
-            <div class="hero-photo hero-photo-small"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=420&q=85" alt=""/></div>
-            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          </div>
-        </div>
-        <section class="inspiration-strip">
-          <div class="inspiration-heading"><div><div class="eyebrow">MADE FOR THE PEOPLE BUILDING SOMETHING</div><h2>Every great business starts <em>somewhere.</em></h2></div><span class="inspiration-caption">A little more clarity.<br/>A lot more confidence.</span></div>
-          <div class="inspiration-grid">
-            <article class="inspiration-card inspiration-cafe"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Warm independent cafe interior"/><div class="image-shade"></div><div class="inspiration-copy"><span>HOSPITALITY</span><strong>Make room for<br/>what's next.</strong></div></article>
-            <article class="inspiration-card inspiration-studio"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Bright modern creative workspace"/><div class="image-shade"></div><div class="inspiration-copy"><span>CREATIVE & SERVICES</span><strong>Build a business<br/>that feels like you.</strong></div></article>
-            <article class="inspiration-card inspiration-retail"><img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=900&q=85" alt="Thoughtfully arranged retail store"/><div class="image-shade"></div><div class="inspiration-copy"><span>RETAIL & COMMERCE</span><strong>Turn your idea<br/>into a place.</strong></div></article>
-          </div>
-        </section>
+      <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
 
-        <div class="section-heading welcome-heading">
-          <div><div class="eyebrow">YOUR BUSINESS SNAPSHOT</div><h2>At a glance</h2></div>
-          <button class="text-button" data-view-target="applications">See all activity <span>→</span></button>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-top"><span>Open applications</span><span class="stat-icon sage">◷</span></div><strong id="statApplications">03</strong><div class="stat-foot"><span class="dot amber"></span> In progress</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Requirements complete</span><span class="stat-icon gold">✓</span></div><strong id="statComplete">08<span class="stat-denom">/12</span></strong><div class="progress-track"><span id="overviewProgress" style="width:67%"></span></div></article>
-          <article class="stat-card"><div class="stat-top"><span>Documents saved</span><span class="stat-icon blue">▤</span></div><strong id="statDocuments">06</strong><div class="stat-foot">Across your workspace</div></article>
-          <article class="stat-card"><div class="stat-top"><span>Upcoming renewals</span><span class="stat-icon rose">♧</span></div><strong id="statRenewals">02</strong><div class="stat-foot"><span class="dot rose-dot"></span> Next 60 days</div></article>
-        </div>
-
-        <div class="content-grid">
-          <section class="panel next-panel">
-            <div class="panel-heading"><div><div class="eyebrow">KEEP THE MOMENTUM</div><h3>Your next steps</h3></div><button class="dots" aria-label="More options">•••</button></div>
-            <div id="nextStepsList" class="next-steps"></div>
-            <button class="panel-footer-link" data-view-target="checklist">Open full checklist <span>→</span></button>
-          </section>
-          <section class="panel progress-panel">
-            <div class="panel-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h3>Registration journey</h3></div><span class="status-tag">In progress</span></div>
-            <div class="journey-progress"><div class="journey-number" id="journeyPercent">67<span>%</span></div><div><strong>You're making progress.</strong><p>Keep going — each completed step brings you closer to opening day.</p></div></div>
-            <div class="journey-bar"><span id="journeyBar" style="width:67%"></span></div>
-            <div class="journey-legend"><span><i class="legend-done"></i> Completed</span><span><i class="legend-todo"></i> Remaining</span></div>
-            <div class="journey-tip"><span>✦</span><p><b>Small tip</b> — Keep digital copies of signed forms and official receipts in your document vault.</p></div>
-          </section>
-        </div>
-
-        <section class="panel activity-panel">
-          <div class="panel-heading"><div><div class="eyebrow">RECENT UPDATES</div><h3>Application activity</h3></div><button class="text-button" data-view-target="applications">View tracker →</button></div>
-          <div class="activity-list" id="activityList"></div>
-        </section>
-      </section>
-
-      <section class="view" id="checklistView">
-        <div class="page-intro"><div class="eyebrow">YOUR COMPLIANCE ROADMAP</div><h1>Requirements, <em>made manageable.</em></h1><p>A working checklist for your business journey. Requirements vary by business structure and LGU — verify the exact list with the issuing office before filing.</p></div>
-        <div class="filter-row"><div class="filter-tabs"><button class="filter-tab selected" data-filter="all">All <span id="allCount">12</span></button><button class="filter-tab" data-filter="todo">To do</button><button class="filter-tab" data-filter="done">Completed</button></div><button class="button button-dark" id="addRequirementBtn">＋ Add requirement</button></div>
-        <div class="checklist-layout"><div class="panel checklist-panel"><div class="panel-heading"><div><h3>Business setup checklist</h3><p class="muted" id="checklistSummary">8 of 12 requirements completed</p></div><span class="progress-badge" id="checklistPercent">67%</span></div><div class="checklist-items" id="checklistItems"></div></div><aside class="panel source-panel"><div class="source-emblem">✳</div><div class="eyebrow">A NOTE ON ACCURACY</div><h3>Start with the source.</h3><p>PermitPath helps organize your journey. It does not issue permits or replace advice from government offices.</p><div class="source-divider"></div><strong>Useful official starting points</strong><a href="https://bnrs.dti.gov.ph/" target="_blank" rel="noopener">DTI Business Name Registration <span>↗</span></a><a href="https://www.sec.gov.ph/" target="_blank" rel="noopener">Securities and Exchange Commission <span>↗</span></a><a href="https://www.bir.gov.ph/" target="_blank" rel="noopener">Bureau of Internal Revenue <span>↗</span></a><a href="https://www.dilg.gov.ph/" target="_blank" rel="noopener">Department of the Interior and Local Government <span>↗</span></a><a href="https://business.gov.ph/" target="_blank" rel="noopener">Philippine Business Hub <span>↗</span></a><div class="source-warning">Always confirm current fees, forms, deadlines, and local steps directly with the relevant agency or LGU.</div></aside></div>
-      </section>
-
-      <section class="view" id="applicationsView">
-        <div class="page-intro"><div class="eyebrow">STAY ON TOP OF EVERY FILING</div><h1>Your applications, <em>in motion.</em></h1><p>Keep every submission visible, from first draft to final approval.</p></div>
-        <div class="toolbar"><div class="filter-tabs"><button class="filter-tab selected" data-app-filter="all">All applications</button><button class="filter-tab" data-app-filter="active">In progress</button><button class="filter-tab" data-app-filter="complete">Completed</button></div><button class="button button-dark" id="newApplicationBtn">＋ New application</button></div>
-        <div class="application-grid" id="applicationGrid"></div>
-      </section>
-
-      <section class="view" id="documentsView">
-        <div class="page-intro"><div class="eyebrow">YOUR PAPERWORK, WITH A PLACE</div><h1>The document <em>vault.</em></h1><p>Keep important business files organized and easy to find. Files are stored in this browser for this demo; back up originals securely.</p></div>
-        <div class="document-toolbar"><div class="search-box"><span>⌕</span><input id="documentSearch" placeholder="Search your documents..." /></div><label class="button button-dark upload-button">＋ Upload document<input type="file" id="fileUpload" multiple hidden /></label></div>
-        <div class="document-categories"><button class="doc-filter selected" data-doc-filter="all">All files</button><button class="doc-filter" data-doc-filter="registration">Registration</button><button class="doc-filter" data-doc-filter="tax">Tax & finance</button><button class="doc-filter" data-doc-filter="permits">Permits</button><button class="doc-filter" data-doc-filter="other">Other</button></div>
-        <div class="document-grid" id="documentGrid"></div>
-      </section>
-
-      <section class="view" id="remindersView">
-        <div class="page-intro"><div class="eyebrow">NEVER MISS A DATE</div><h1>Stay a step <em>ahead.</em></h1><p>Track permit renewals and important compliance dates in one calm, clear timeline.</p></div>
-        <div class="reminder-banner"><div class="reminder-banner-icon">♧</div><div><strong>Make future-you's life easier.</strong><p>Add a renewal date and PermitPath will keep it on your dashboard. Browser notifications are not enabled in this demo.</p></div><button class="button button-gold" id="addReminderBtn">＋ Add reminder</button></div>
-        <div class="reminder-columns"><section class="panel"><div class="panel-heading"><div><div class="eyebrow">COMING UP</div><h3>Upcoming dates</h3></div><span class="status-tag">Your calendar</span></div><div id="reminderList" class="reminder-list"></div></section><section class="panel renewal-guide"><div class="eyebrow">RENEWAL CHECK-IN</div><h3>Before you renew</h3><ul><li>Confirm the current renewal window with the issuing office.</li><li>Check if updated forms or supporting documents are required.</li><li>Keep proof of payment and your renewed permit together.</li><li>Update your tracker once the renewal is submitted.</li></ul><a href="https://business.gov.ph/" target="_blank" rel="noopener">Visit Philippine Business Hub ↗</a></section></div>
-      </section>
-
-      <footer class="footer"><span>© 2026 PermitPath</span><span>Built for clearer business beginnings <i>✳</i></span><span><a href="https://business.gov.ph/" target="_blank" rel="noopener">Official resource hub ↗</a></span></footer>
-    </main>
+      <footer class="site-foot">
+        <p><strong>PermitPath is a preparation guide, not a legal determination.</strong> It is not affiliated with any government agency and cannot check live government systems or application statuses. Confirm current requirements, fees and forms with the issuing agency or your LGU before you file.</p>
+        <p><a href="#/sources">How we verify information</a> · <a href="https://business.gov.ph/" target="_blank" rel="noopener noreferrer">Philippine Business Hub ↗</a> · <a href="https://github.com/rheillunio2-byte/Permit-Path" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+      </footer>
+    </div>
   </div>
 
-  <button class="assistant-fab" id="assistantFab" aria-label="Open PermitPath guide"><span>✳</span><small>Ask PermitPath</small></button>
-  <div class="assistant-panel" id="assistantPanel" aria-hidden="true">
-    <div class="assistant-head"><div class="assistant-avatar">✳</div><div><strong>PermitPath Guide</strong><small><i></i> Here to help you make sense of it</small></div><button id="closeAssistant" aria-label="Close assistant">×</button></div>
-    <div class="assistant-disclaimer">GUIDANCE MODE · DEMO</div>
-    <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Hi Jamie! I can explain common business compliance terms, help you plan questions for an agency, or point you toward official resources. What are you working on?</div></div>
-    <div class="suggested-prompts"><button>What is a barangay clearance?</button><button>DTI or SEC — which applies?</button><button>How do I prepare for a BIR visit?</button></div>
-    <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask a compliance question..." autocomplete="off" /><button aria-label="Send message">↑</button></form>
-    <p class="chat-footnote">Demo assistant: responses are general information, not legal or official advice. Verify requirements with the relevant agency or LGU.</p>
+  <!-- Global search -->
+  <div class="scrim palette-scrim" id="palette" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Search PermitPath">
+      <div class="palette-in"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="gq">Search</label><input id="gq" type="search" placeholder="Search permits, agencies, documents, industries" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="gres" aria-autocomplete="list"><button class="iconbtn" type="button" id="palClose" aria-label="Close search"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="palette-tabs" id="gtabs" role="group" aria-label="Result type"></div>
+      <div class="palette-res" id="gres" role="listbox" aria-label="Search results"></div>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+    </div>
   </div>
 
-  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">PERMITPATH WORKSPACE</div><h3 id="modalTitle">Add an item</h3></div><button id="closeModal" aria-label="Close">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="cancelModal">Cancel</button><button type="submit" class="button button-dark" id="modalSubmit">Save item →</button></div></form></div></div>
-  <div class="toast" id="toast"></div>
+  <!-- Ask Permit drawer -->
+  <aside class="assistant" id="assistant" role="dialog" aria-modal="false" aria-labelledby="asstTitle" hidden>
+    <div class="asst-head">
+      <div><div class="eyebrow">Guidance</div><h2 id="asstTitle">Ask Permit</h2></div>
+      <button class="iconbtn" type="button" id="asstClose" aria-label="Close Ask Permit"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="asst-level" id="asstLevel"></p>
+    <div class="asst-log" id="asstLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="asst-starters" id="asstStarters"></div>
+    <form class="asst-form" id="asstForm" autocomplete="off">
+      <label class="sr-only" for="asstQ">Your question</label>
+      <input id="asstQ" type="text" maxlength="300" placeholder="Ask about a permit, agency or step" />
+      <button class="btn" type="submit" aria-label="Send question"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+    </form>
+  </aside>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;font-family:sans-serif">PermitPath needs JavaScript to run. Nothing is sent to a server; your data stays in this browser.</p></noscript>
+
+  <!-- Data and modules. Order matters: pure logic first, then core, views, shell. -->
+  <script src="data/permits.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/ics.js"></script>
+  <script src="js/roadmap.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/views-home.js"></script>
+  <script src="js/views-wizard.js"></script>
+  <script src="js/views-directory.js"></script>
+  <script src="js/views-manage.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

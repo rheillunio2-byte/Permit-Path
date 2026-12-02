@@ -1,127 +1,204 @@
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-const store = {
-  get(key, fallback){try{return JSON.parse(localStorage.getItem('permitpath_'+key)) ?? fallback}catch{return fallback}},
-  set(key,value){localStorage.setItem('permitpath_'+key,JSON.stringify(value))}
-};
-const initialRequirements = [
-  {id:1,title:'Choose your business structure',detail:'Sole proprietorship, partnership, or corporation',category:'Planning',done:true},
-  {id:2,title:'Register your business name',detail:'DTI for sole proprietors; SEC for corporations and partnerships',category:'Registration',done:true},
-  {id:3,title:'Secure barangay clearance',detail:'Check the requirements with the barangay where the business operates',category:'Local permits',done:true},
-  {id:4,title:'Apply for Mayor’s / Business Permit',detail:'File with your city or municipal Business Permits and Licensing Office',category:'Local permits',done:true},
-  {id:5,title:'Register with the Bureau of Internal Revenue',detail:'Confirm the applicable BIR registration process and forms',category:'Tax',done:true},
-  {id:6,title:'Set up books of accounts',detail:'Confirm the books and registration method applicable to your business',category:'Tax',done:true},
-  {id:7,title:'Review employer registrations',detail:'If hiring, check applicable SSS, PhilHealth, and Pag-IBIG employer obligations',category:'People',done:true},
-  {id:8,title:'Check fire safety requirements',detail:'Confirm Fire Safety Inspection Certificate requirements with the BFP',category:'Safety',done:true},
-  {id:9,title:'Confirm zoning and locational clearance',detail:'Requirements depend on premises, activity, and local zoning rules',category:'Local permits',done:false},
-  {id:10,title:'Check sanitary permit requirements',detail:'Ask the city/municipal health office if your activity requires one',category:'Safety',done:false},
-  {id:11,title:'Review signage and occupancy requirements',detail:'Check applicable local rules for your premises and signboard',category:'Local permits',done:false},
-  {id:12,title:'Create a renewal calendar',detail:'Record the expiry dates and renewal windows of issued permits',category:'Planning',done:false}
-];
-let requirements = store.get('requirements',initialRequirements);
-let applications = store.get('applications',[
-  {id:101,name:'Business Name Registration',agency:'Department of Trade and Industry',type:'Registration',status:'Completed',progress:100,updated:'Nov 02, 2026'},
-  {id:102,name:'Barangay Clearance',agency:'Barangay Hall',type:'Local permit',status:'In progress',progress:70,updated:'Nov 05, 2026'},
-  {id:103,name:'Mayor’s / Business Permit',agency:'City BPLO',type:'Local permit',status:'In progress',progress:35,updated:'Nov 06, 2026'}
-]);
-let documents = store.get('documents',[
-  {id:1,name:'DTI_Certificate.pdf',category:'registration',size:'284 KB',date:'Nov 02, 2026',kind:'PDF'},
-  {id:2,name:'Valid_ID_Jamie.jpg',category:'registration',size:'1.2 MB',date:'Nov 01, 2026',kind:'JPG'},
-  {id:3,name:'Lease_Agreement.pdf',category:'permits',size:'640 KB',date:'Oct 29, 2026',kind:'PDF'},
-  {id:4,name:'BIR_Form_1901.pdf',category:'tax',size:'192 KB',date:'Oct 28, 2026',kind:'PDF'},
-  {id:5,name:'Barangay_Application.pdf',category:'permits',size:'310 KB',date:'Oct 25, 2026',kind:'PDF'},
-  {id:6,name:'Business_Plan.docx',category:'other',size:'86 KB',date:'Oct 20, 2026',kind:'DOC'}
-]);
-let reminders = store.get('reminders',[
-  {id:1,title:'Business permit renewal check',date:'2027-01-15',detail:'Confirm the renewal schedule with your city BPLO',category:'Local permit'},
-  {id:2,title:'BIR registration review',date:'2027-02-10',detail:'Review current filing and registration obligations',category:'Tax'}
-]);
-let currentAppFilter='all',currentDocFilter='all';
+/* PermitPath app shell: router, navigation, global search, Ask Permit drawer, theme, notifications.
+   Business logic lives in js/*.js; permit data lives in data/. This file only wires them to the page. */
+(function () {
+  const PP = window.PP, { $, $$, esc, ic, D } = PP, L = PP.logic, V = PP.views;
+  const view = $('#view');
+  const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function saveAll(){store.set('requirements',requirements);store.set('applications',applications);store.set('documents',documents);store.set('reminders',reminders)}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-function completedCount(){return requirements.filter(r=>r.done).length}
-function percent(){return Math.round(completedCount()/Math.max(requirements.length,1)*100)}
-function updateStats(){
-  $('#statApplications').textContent=String(applications.filter(a=>a.status!=='Completed').length).padStart(2,'0');
-  $('#statComplete').innerHTML=`${String(completedCount()).padStart(2,'0')}<span class="stat-denom">/${requirements.length}</span>`;
-  $('#statDocuments').textContent=String(documents.length).padStart(2,'0');
-  const now=new Date();const upcoming=reminders.filter(r=>(new Date(r.date+'T00:00:00')-now)/(86400000)<=60 && (new Date(r.date+'T00:00:00')-now)>=0).length;
-  $('#statRenewals').textContent=String(upcoming).padStart(2,'0');
-  $('#overviewProgress').style.width=percent()+'%';$('#journeyPercent').innerHTML=percent()+'<span>%</span>';$('#journeyBar').style.width=percent()+'%';
-  $('#checklistPercent').textContent=percent()+'%';$('#checklistSummary').textContent=`${completedCount()} of ${requirements.length} requirements completed`;
-  $('#applicationNavCount').textContent=applications.filter(a=>a.status!=='Completed').length;
-  $('#allCount').textContent=requirements.length;
-}
-function renderNextSteps(){
-  const todo=requirements.filter(r=>!r.done).slice(0,3);
-  $('#nextStepsList').innerHTML=todo.length?todo.map((r,i)=>`<div class="next-step"><span class="step-icon">${['⌖','▤','✓'][i]}</span><span class="step-copy"><strong>${esc(r.title)}</strong><small>${esc(r.category)} · A suggested next step</small></span><span class="step-arrow">›</span></div>`).join(''):'<div class="empty-state">All checklist items are complete. Nice work!</div>';
-}
-function renderChecklist(filter='all'){
-  const list=requirements.filter(r=>filter==='all'||(filter==='done'?r.done:!r.done));
-  $('#checklistItems').innerHTML=list.map(r=>`<div class="check-item ${r.done?'completed':''}"><input class="check-toggle" type="checkbox" data-check="${r.id}" ${r.done?'checked':''} aria-label="Mark ${esc(r.title)} complete"><div class="check-text"><strong>${esc(r.title)}</strong><small>${esc(r.detail)}</small></div><span class="category-tag">${esc(r.category)}</span></div>`).join('')||'<div class="empty-state">Nothing in this view yet.</div>';
-  $$('.check-toggle').forEach(el=>el.addEventListener('change',()=>{const r=requirements.find(x=>x.id==el.dataset.check);r.done=el.checked;saveAll();renderAll();toast(r.done?'Requirement marked complete':'Requirement moved back to to do')}));
-}
-function renderApplications(){
-  const list=applications.filter(a=>currentAppFilter==='all'||(currentAppFilter==='active'?a.status!=='Completed':a.status==='Completed'));
-  $('#applicationGrid').innerHTML=list.map(a=>`<article class="application-card"><div class="app-card-top"><span class="app-type-icon">${a.type==='Registration'?'▤':'⌖'}</span><span class="app-status ${a.status==='Completed'?'complete':''}">${esc(a.status)}</span></div><h3>${esc(a.name)}</h3><p>${esc(a.agency)} · ${esc(a.type)}</p><div class="app-progress-label"><span>Application progress</span><strong>${a.progress}%</strong></div><div class="app-progress"><span style="width:${a.progress}%"></span></div><div class="app-card-foot"><span>Updated ${esc(a.updated)}</span><button data-advance="${a.id}">${a.status==='Completed'?'View details':'Update progress →'}</button></div></article>`).join('')||'<div class="empty-state">No applications in this view.</div>';
-  $$('[data-advance]').forEach(b=>b.addEventListener('click',()=>{const a=applications.find(x=>x.id==b.dataset.advance);if(a.status==='Completed'){toast('This application is marked complete.');return}openModal('Update application',`<div class="field"><label>Application</label><input value="${esc(a.name)}" disabled></div><div class="field"><label>Progress (${a.progress}%)</label><input name="progress" type="range" min="0" max="100" step="5" value="${a.progress}" oninput="this.nextElementSibling.textContent=this.value+'%'"><small>${a.progress}%</small></div><div class="field"><label>Status</label><select name="status"><option ${a.status==='In progress'?'selected':''}>In progress</option><option ${a.status==='For review'?'selected':''}>For review</option><option ${a.status==='Completed'?'selected':''}>Completed</option></select></div>`,data=>{a.progress=Number(data.get('progress'));a.status=data.get('status');a.updated=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});saveAll();renderAll();toast('Application updated')})}));
-}
-function renderDocuments(){
-  const q=($('#documentSearch').value||'').toLowerCase();
-  const list=documents.filter(d=>(currentDocFilter==='all'||d.category===currentDocFilter)&&d.name.toLowerCase().includes(q));
-  $('#documentGrid').innerHTML=list.map(d=>`<article class="document-card"><span class="file-icon">${d.kind==='PDF'?'▤':d.kind==='JPG'?'▧':'▧'}</span><div class="document-copy"><strong title="${esc(d.name)}">${esc(d.name)}</strong><small>${esc(d.size)} · ${esc(d.date)}</small></div><button class="document-menu" data-delete-doc="${d.id}" aria-label="Delete ${esc(d.name)}">•••</button></article>`).join('')||'<div class="empty-state">No documents found. Upload a file to start your vault.</div>';
-  $$('[data-delete-doc]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Remove this document from your PermitPath list?')){documents=documents.filter(d=>d.id!=b.dataset.deleteDoc);saveAll();renderAll();toast('Document removed from your list')}}));
-}
-function renderReminders(){
-  const sorted=[...reminders].sort((a,b)=>a.date.localeCompare(b.date));
-  $('#reminderList').innerHTML=sorted.map(r=>{const d=new Date(r.date+'T00:00:00');const days=Math.ceil((d-new Date())/86400000);return `<div class="reminder-row"><div class="date-tile"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US',{month:'short'})}</small></div><div class="reminder-copy"><strong>${esc(r.title)}</strong><small>${esc(r.category)} · ${esc(r.detail)}</small></div><span class="days-left">${days<0?'Past due':days===0?'Today':days+' days'}</span><button class="document-menu" data-delete-reminder="${r.id}" aria-label="Delete reminder">×</button></div>`}).join('')||'<div class="empty-state">No reminders yet. Add an important date to get started.</div>';
-  $$('[data-delete-reminder]').forEach(b=>b.addEventListener('click',()=>{reminders=reminders.filter(r=>r.id!=b.dataset.deleteReminder);saveAll();renderAll();toast('Reminder removed')}));
-}
-function renderActivity(){
-  const items=[...applications].sort((a,b)=>b.id-a.id).slice(0,3);
-  $('#activityList').innerHTML=items.map(a=>`<div class="activity-row"><span class="activity-mark">${a.status==='Completed'?'✓':'↗'}</span><div class="activity-copy"><strong>${esc(a.name)} ${a.status==='Completed'?'completed':'updated'}</strong><small>${esc(a.agency)} · ${esc(a.status)}</small></div><span class="activity-time">${esc(a.updated)}</span></div>`).join('');
-}
-function renderAll(){updateStats();renderNextSteps();renderChecklist();renderApplications();renderDocuments();renderReminders();renderActivity()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  /* ---------------- theme ---------------- */
+  function applyTheme(t, persist) {
+    document.documentElement.dataset.theme = t;
+    const b = $('#themeBtn');
+    b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    b.setAttribute('aria-pressed', String(t === 'dark'));
+    b.innerHTML = ic(t === 'dark' ? 'sun' : 'moon');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0b1a16' : '#10251f';
+    if (persist) PP.raw.set('theme', t);
+  }
+  $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  applyTheme(document.documentElement.dataset.theme || 'light', false);
 
-function showView(name){
-  $$('.view').forEach(v=>v.classList.toggle('active',v.id===name+'View'));
-  $$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===name));
-  const label={overview:'Overview',checklist:'Requirements',applications:'Applications',documents:'Documents',reminders:'Renewals & reminders'}[name]||'Overview';
-  $('#pageCrumb').textContent=label;window.scrollTo({top:0,behavior:'smooth'});
-}
-$$('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$$('[data-view-target]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.viewTarget)));
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{$$('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));renderChecklist(b.dataset.filter)}));
-$$('[data-app-filter]').forEach(b=>b.addEventListener('click',()=>{$$('[data-app-filter]').forEach(x=>x.classList.toggle('selected',x===b));currentAppFilter=b.dataset.appFilter;renderApplications()}));
-$$('[data-doc-filter]').forEach(b=>b.addEventListener('click',()=>{$$('[data-doc-filter]').forEach(x=>x.classList.toggle('selected',x===b));currentDocFilter=b.dataset.docFilter;renderDocuments()}));
-$('#documentSearch').addEventListener('input',renderDocuments);
-$('#topReminderBtn').addEventListener('click',()=>showView('reminders'));
-$('#assistantFab').addEventListener('click',toggleAssistant);$('#closeAssistant').addEventListener('click',toggleAssistant);
-$$('[data-open-assistant]').forEach(b=>b.addEventListener('click',toggleAssistant));
-function toggleAssistant(){const p=$('#assistantPanel');p.classList.toggle('open');p.setAttribute('aria-hidden',String(!p.classList.contains('open')))}
-function openModal(title,fields,onSave){
-  $('#modalTitle').textContent=title;$('#modalFields').innerHTML=fields;$('#modalBackdrop').classList.add('open');
-  const form=$('#modalForm');form.onsubmit=e=>{e.preventDefault();onSave(new FormData(form));closeModal()};
-}
-function closeModal(){$('#modalBackdrop').classList.remove('open');$('#modalForm').onsubmit=null}
-$('#closeModal').addEventListener('click',closeModal);$('#cancelModal').addEventListener('click',closeModal);$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal()});
-$('#addRequirementBtn').addEventListener('click',()=>openModal('Add a requirement',`<div class="field"><label>Requirement name</label><input name="title" required placeholder="e.g. Environmental compliance certificate"></div><div class="field"><label>What needs to be done?</label><textarea name="detail" rows="3" placeholder="Add a note or office to contact"></textarea></div><div class="field"><label>Category</label><select name="category"><option>Registration</option><option>Local permits</option><option>Tax</option><option>Safety</option><option>People</option><option>Planning</option><option>Other</option></select></div>`,d=>{requirements.push({id:Date.now(),title:d.get('title'),detail:d.get('detail')||'Confirm exact requirements with the issuing office',category:d.get('category'),done:false});saveAll();renderAll();toast('Requirement added')}));
-$('#newApplicationBtn').addEventListener('click',()=>openModal('Create an application',`<div class="field"><label>Application name</label><input name="name" required placeholder="e.g. Sanitary Permit"></div><div class="field"><label>Issuing office / agency</label><input name="agency" required placeholder="e.g. City Health Office"></div><div class="field"><label>Application type</label><select name="type"><option>Local permit</option><option>Registration</option><option>Tax</option><option>Other</option></select></div>`,d=>{applications.push({id:Date.now(),name:d.get('name'),agency:d.get('agency'),type:d.get('type'),status:'In progress',progress:0,updated:new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})});saveAll();renderAll();toast('Application created')}));
-$('#addReminderBtn').addEventListener('click',()=>openModal('Add a reminder',`<div class="field"><label>Reminder title</label><input name="title" required placeholder="e.g. Business permit renewal"></div><div class="field"><label>Due date</label><input name="date" type="date" required></div><div class="field"><label>Notes</label><input name="detail" placeholder="Office to contact or documents to prepare"></div><div class="field"><label>Category</label><select name="category"><option>Local permit</option><option>Tax</option><option>Registration</option><option>Other</option></select></div>`,d=>{reminders.push({id:Date.now(),title:d.get('title'),date:d.get('date'),detail:d.get('detail')||'Confirm deadline with the issuing office',category:d.get('category')});saveAll();renderAll();toast('Reminder added')}));
-$('#fileUpload').addEventListener('change',e=>{const fs=[...e.target.files];fs.forEach(f=>{const ext=f.name.split('.').pop().toUpperCase();const category=/bir|tax|190[0-9]/i.test(f.name)?'tax':/permit|barangay|fire|sanitary/i.test(f.name)?'permits':/dti|sec|certificate|id/i.test(f.name)?'registration':'other';documents.unshift({id:Date.now()+Math.random(),name:f.name,category,size:f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB',date:new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'}),kind:ext})});saveAll();renderAll();toast(`${fs.length} file${fs.length>1?'s':''} added to your list`);e.target.value=''});
-$$('.suggested-prompts button').forEach(b=>b.addEventListener('click',()=>{ $('#chatInput').value=b.textContent;$('#chatForm').requestSubmit()}));
-$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#chatInput'),q=input.value.trim();if(!q)return;addBubble(q,'user');input.value='';setTimeout(()=>addBubble(answerQuestion(q),'bot'),250)});
-function addBubble(text,who){const el=document.createElement('div');el.className='chat-bubble '+who;el.textContent=text;$('#chatMessages').append(el);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
-function answerQuestion(q){
-  const s=q.toLowerCase();
-  if(s.includes('barangay'))return 'A barangay clearance is a local certification that may be required as part of a business permit application. The exact documents, fees, and steps are set locally. Contact the barangay where your business premises are located and ask for its current business clearance checklist.';
-  if(s.includes('dti')||s.includes('sec')||s.includes('structure'))return 'In general, DTI business name registration is for sole proprietors. Corporations and partnerships register with the SEC. Your best route depends on ownership, liability, and planned structure. Start with the official DTI BNRS (bnrs.dti.gov.ph) or SEC (sec.gov.ph), and consider professional advice before choosing.';
-  if(s.includes('bir')||s.includes('tax'))return 'BIR registration covers your tax registration and related obligations. The process and forms can vary by taxpayer type and current rules. Review the official BIR website (bir.gov.ph) and ask the Revenue District Office serving your business about current steps, books of accounts, invoices, and filing obligations.';
-  if(s.includes('permit')||s.includes('lgu')||s.includes('mayor'))return 'A Mayor’s or Business Permit is handled by your city or municipality. Common items can include barangay clearance, proof of business address, and other clearances, but the exact list varies by LGU, business activity, and premises. Ask your local Business Permits and Licensing Office for its current checklist.';
-  if(s.includes('fire')||s.includes('bfp'))return 'The Bureau of Fire Protection handles fire safety inspections and related certifications. Whether your business needs a Fire Safety Inspection Certificate, and what documents or inspection steps apply, depends on the premises and activity. Confirm directly with the local BFP office.';
-  if(s.includes('hello')||s.includes('hi '))return 'Hello! Tell me which permit, registration step, or government office you are trying to understand. I can explain common terms and help you prepare questions to verify with the agency.';
-  return 'I can help explain common Philippine business compliance terms, but this demo guide is not connected to a live AI service or government database. Requirements can change and vary by LGU. Tell me your business type and the specific step you are researching, then verify the exact checklist with the issuing agency. Useful starting point: business.gov.ph.';
-}
-renderAll();
+  /* ---------------- router ---------------- */
+  function parseHash() {
+    const h = (location.hash || '#/home').replace(/^#\/?/, '');
+    const [path, qs] = h.split('?');
+    const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+    const query = {}; if (qs) new URLSearchParams(qs).forEach((v, k) => query[k] = v);
+    return { name: parts[0] || 'home', args: parts.slice(1), query };
+  }
+  let current = null;
+  function render(opts) {
+    opts = opts || {};
+    const r = current = parseHash();
+    const v = V[r.name];
+    const prevY = window.scrollY;
+    if (!v) {
+      view.innerHTML = `<div class="page-head view-enter"><div class="eyebrow">Not found</div><h1 id="h1" tabindex="-1">That page <em>does not exist</em></h1></div>${PP.empty('Page not found', 'The link may be old or mistyped.', '<a class="btn" href="#/home">Go to the welcome page</a>')}`;
+      document.title = 'Not found · PermitPath';
+    } else {
+      try {
+        view.innerHTML = v.render(r.args, r.query);
+        if (v.after) v.after(view, r.args, r.query);
+      } catch (e) {
+        console.error(e);
+        view.innerHTML = `<div class="notice warn">${ic('alert')}<p>Something went wrong showing this page. Your data is safe. <a href="#/home">Go back to the welcome page</a>.</p></div>`;
+      }
+      const t = r.name === 'permit' && PP.byId[r.args[0]] ? PP.byId[r.args[0]].name : v.title;
+      document.title = `${t} · PermitPath`;
+    }
+    markNav(r.name);
+    if (opts.keepScroll) window.scrollTo(0, prevY);
+    else { window.scrollTo(0, 0); const h1 = $('#h1', view); if (h1) h1.focus({ preventScroll: true }); else view.focus({ preventScroll: true }); }
+    closeNav();
+  }
+  function markNav(name) {
+    $$('#mainNav .nav-item').forEach(a => { const on = a.dataset.route.split(' ').includes(name); a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  }
+  PP.rerender = () => render({ keepScroll: true });
+  window.addEventListener('hashchange', () => render());
+
+  /* ---------------- shell refresh: counts, location, demo banner ---------------- */
+  function setCount(id, n, warn) { const el = $(id); if (!el) return; el.hidden = !n; el.textContent = n || ''; }
+  PP.refreshShell = function () {
+    const S = PP.S, now = L.today();
+    const open = S.applications.filter(a => !a.archived && !['approved', 'rejected', 'expired'].includes(L.effectiveStatus(a, now))).length;
+    setCount('#navApps', open);
+    const dh = L.docHealth(S.documents, now); setCount('#navDocs', dh.expired.length + dh.soon.length);
+    const rem = L.buildReminders(S, PP.byId, now).filter(r => !r.done && (r.state === 'overdue' || r.state === 'today' || r.daysLeft <= 14));
+    setCount('#navRem', rem.length); $('#bellDot').hidden = !rem.length;
+    $('#locText').textContent = PP.lguName() || 'Set location';
+    const b = $('#modeBanner');
+    if (PP.mode === 'demo') {
+      b.hidden = false;
+      b.innerHTML = `<span><strong>Demo workspace.</strong> Everything here is sample data, not a real application or permit.</span><button class="linkbtn" type="button" id="exitDemo">Exit demo and return to my data</button>`;
+      $('#exitDemo').onclick = () => { PP.setMode('real'); PP.refreshShell(); PP.toast('Back to your own workspace'); if (current && current.name === 'dashboard') render(); else location.hash = '#/home'; };
+    } else { b.hidden = true; b.innerHTML = ''; }
+  };
+  PP.on('state', () => PP.refreshShell());
+  $('#locBtn').addEventListener('click', () => PP.openLocationModal());
+  $('#bellBtn').addEventListener('click', () => { location.hash = '#/reminders'; });
+
+  /* ---------------- mobile nav ---------------- */
+  const sb = $('#sidebar'), scrimNav = $('#navScrim'), menuBtn = $('#menuBtn');
+  function openNav() { sb.classList.add('open'); scrimNav.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); const f = $('a,button', sb); f && f.focus(); }
+  function closeNav() { sb.classList.remove('open'); scrimNav.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', () => sb.classList.contains('open') ? closeNav() : openNav());
+  scrimNav.addEventListener('click', closeNav);
+
+  /* ---------------- global search palette ---------------- */
+  const pal = $('#palette'), gq = $('#gq'), gres = $('#gres'), gtabs = $('#gtabs');
+  let index = null, gType = 'all', gActive = 0, gHits = [], lastFocus = null;
+  const TYPES = [['all', 'All'], ['permit', 'Permits'], ['agency', 'Agencies'], ['document', 'Documents'], ['industry', 'Industries'], ['local', 'Local guides']];
+  const typeLabel = { permit: 'Permit', agency: 'Agency', document: 'Document', industry: 'Industry', local: 'Local guide' };
+  const hrefFor = e => e.type === 'permit' ? `#/permit/${e.id}` : e.type === 'agency' ? `#/directory?agency=${e.id}` : e.type === 'document' ? '#/doc-center' : e.type === 'industry' ? `#/directory?industry=${e.id}` : '#/location';
+  function openPalette() {
+    if (!index) index = PP.search.buildIndex(D);
+    lastFocus = document.activeElement; pal.hidden = false; document.body.classList.add('noscroll');
+    $('#app').setAttribute('aria-hidden', 'true');
+    gq.value = ''; gType = 'all'; paint(); requestAnimationFrame(() => { pal.classList.add('on'); gq.focus(); });
+  }
+  function closePalette() {
+    pal.classList.remove('on'); setTimeout(() => { pal.hidden = true; }, reduceMotion() ? 0 : 160);
+    document.body.classList.remove('noscroll'); $('#app').removeAttribute('aria-hidden');
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) { }
+  }
+  function paint() {
+    const q = gq.value.trim();
+    gtabs.innerHTML = TYPES.map(t => `<button type="button" class="tab" data-gt="${t[0]}" aria-pressed="${gType === t[0]}">${t[1]}</button>`).join('');
+    if (!q) {
+      gHits = [];
+      gres.innerHTML = `<div class="palette-empty"><p class="small muted">Try a suggested search:</p><div class="chips">${PP.search.SUGGESTED.map(s => `<button type="button" class="tab" data-gs="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+    } else {
+      gHits = PP.search.search(index, q, { limit: 40, types: gType === 'all' ? null : [gType] });
+      gActive = 0;
+      gres.innerHTML = gHits.length ? gHits.map((h, i) => { const e = h.entry; return `<a class="hit" role="option" id="hit${i}" aria-selected="${i === gActive}" href="${hrefFor(e)}" data-i="${i}"><span class="hit-type">${typeLabel[e.type]}</span><span class="hit-main"><strong>${esc(e.title)}</strong><small>${esc(e.sub || '')}</small></span>${e.scope === 'local' ? PP.scopeBadge('local') : ''}</a>`; }).join('')
+        : `<div class="palette-empty"><p><strong>No matches for "${esc(q)}".</strong></p><p class="small muted">Try a permit name, an agency like BIR or DTI, or ask Permit.</p><button class="btn btn-sm" type="button" data-asknow>Ask Permit instead</button></div>`;
+    }
+    $$('[data-gt]', gtabs).forEach(b => b.onclick = () => { gType = b.dataset.gt; paint(); gq.focus(); });
+    $$('[data-gs]', gres).forEach(b => b.onclick = () => { gq.value = b.dataset.gs; paint(); gq.focus(); });
+    $$('a.hit', gres).forEach(a => a.addEventListener('click', () => closePalette()));
+    const an = $('[data-asknow]', gres); if (an) an.onclick = () => { const q2 = gq.value; closePalette(); setTimeout(() => PP.openAssistant(q2), 50); };
+    gq.setAttribute('aria-activedescendant', gHits.length ? 'hit0' : '');
+  }
+  function moveActive(d) {
+    if (!gHits.length) return; gActive = (gActive + d + gHits.length) % gHits.length;
+    $$('a.hit', gres).forEach((a, i) => { a.setAttribute('aria-selected', String(i === gActive)); if (i === gActive) { a.scrollIntoView({ block: 'nearest' }); gq.setAttribute('aria-activedescendant', a.id); } });
+  }
+  gq.addEventListener('input', paint);
+  gq.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
+    else if (e.key === 'Enter' && gHits[gActive]) { e.preventDefault(); const h = hrefFor(gHits[gActive].entry); closePalette(); location.hash = h; }
+    else if (e.key === 'Tab') { /* keep focus inside the dialog */ const f = $$('button,input,a', pal).filter(x => x.offsetParent !== null); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  pal.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closePalette(); } });
+  pal.addEventListener('mousedown', e => { if (e.target === pal) closePalette(); });
+  $('#palClose').addEventListener('click', closePalette);
+  $('#searchBtn').addEventListener('click', openPalette);
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
+    if ((e.key === '/' && !typing && pal.hidden && !document.querySelector('.scrim:not(.palette-scrim)')) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); pal.hidden ? openPalette() : closePalette(); }
+  });
+
+  /* ---------------- Ask Permit drawer (rule-based, labeled as such) ---------------- */
+  const asst = $('#assistant'), log = $('#asstLog'), form = $('#asstForm'), aq = $('#asstQ');
+  let asstOpen = false, asstFocus = null;
+  const linkify = t => esc(t).replace(/https?:\/\/[^\s)]+[^\s).,;]/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}<span class="sr-only"> (opens in a new tab)</span></a>`);
+  function renderBlocks(bs) { return bs.map(b => b.t === 'ul' ? `<ul>${b.items.map(i => `<li>${linkify(i)}</li>`).join('')}</ul>` : `<p>${linkify(b.text)}</p>`).join(''); }
+  function addUser(q) { const d = document.createElement('div'); d.className = 'msg user'; d.textContent = q; log.append(d); scrollLog(); }
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function addAnswer(a) {
+    const d = document.createElement('div'); d.className = 'msg bot';
+    const srcs = (a.sources || []).filter(s => s && s.url);
+    d.innerHTML = `<div class="msg-top">${a.title ? `<strong>${esc(a.title)}</strong>` : ''}${a.title === 'Hello' || !a.blocks.length ? '' : PP.scopeBadge(a.scope)}</div>
+      ${renderBlocks(a.blocks)}
+      ${a.permitIds && a.permitIds.length ? `<div class="msg-links">${a.permitIds.slice(0, 3).map(id => `<a class="btn btn-ghost btn-sm" href="#/permit/${id}">Open guide: ${esc(PP.byId[id].abbr || PP.byId[id].name)}</a>`).join('')}</div>` : ''}
+      ${a.action ? `<div class="msg-links"><a class="btn btn-sm" href="${esc(a.action.route)}">${esc(a.action.label)}</a></div>` : ''}
+      ${srcs.length ? `<div class="msg-src"><span class="eyebrow plain">Official sources</span><ul>${srcs.map(s => `<li>${PP.link(s.url, s.title)}</li>`).join('')}</ul></div>` : ''}
+      ${a.confirm ? `<p class="msg-confirm">${esc(a.confirm)}</p>` : ''}
+      ${a.followUps && a.followUps.length ? `<div class="chips msg-fu">${a.followUps.map(f => `<button type="button" class="tab" data-fu="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}`;
+    log.append(d);
+    $$('[data-fu]', d).forEach(b => b.onclick = () => ask(b.dataset.fu));
+    $$('a[href^="#/"]', d).forEach(a2 => a2.addEventListener('click', () => { if (window.innerWidth < 900) closeAssistant(); }));
+    scrollLog();
+  }
+  function ask(q) {
+    q = String(q || '').trim(); if (!q) return;
+    addUser(q);
+    let a; try { a = PP.assistant.answer(q, D, PP.ctx()); } catch (e) { console.error(e); a = { title: 'Something went wrong', blocks: [{ t: 'p', text: 'I could not answer that. Try rephrasing, or browse the directory.' }], followUps: [], sources: [], confirm: '' }; }
+    addAnswer(a); aq.value = '';
+  }
+  function openAssistant(q) {
+    if (!asstOpen) {
+      asstFocus = document.activeElement; asst.hidden = false; asstOpen = true;
+      requestAnimationFrame(() => asst.classList.add('on'));
+      $('#asstLevel').textContent = PP.assistant.LEVEL + '. Answers come from PermitPath\'s permit records and cite official sources. It cannot see live government systems.';
+      if (!log.children.length) {
+        const d = document.createElement('div'); d.className = 'msg bot';
+        d.innerHTML = `<p>Hi. I explain Philippine business permits and registrations in plain language. I am a <strong>rule-based guide, not an AI model</strong>, so I only answer from verified-status permit records and I will say when I cannot match a question.</p><p class="small muted">${esc(PP.lguName() ? 'Your location: ' + PP.lguName() + '.' : 'Set your location to get local guidance where available.')}</p>`;
+        log.append(d);
+      }
+      $('#asstStarters').innerHTML = PP.assistant.STARTERS.map(s => `<button type="button" class="tab" data-st="${esc(s)}">${esc(s)}</button>`).join('');
+      $$('[data-st]', $('#asstStarters')).forEach(b => b.onclick = () => ask(b.dataset.st));
+    }
+    if (q) ask(q); setTimeout(() => aq.focus(), 60);
+  }
+  function closeAssistant() {
+    if (!asstOpen) return; asstOpen = false; asst.classList.remove('on');
+    setTimeout(() => { if (!asstOpen) asst.hidden = true; }, reduceMotion() ? 0 : 240);
+    if (asstFocus && asstFocus.focus) try { asstFocus.focus(); } catch (e) { }
+  }
+  PP.openAssistant = openAssistant;
+  form.addEventListener('submit', e => { e.preventDefault(); ask(aq.value); });
+  $('#asstClose').addEventListener('click', closeAssistant);
+  asst.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeAssistant(); } });
+  document.addEventListener('click', e => { const t = e.target.closest('[data-open-assistant]'); if (t) { e.preventDefault(); openAssistant(); } });
+
+  /* ---------------- start ---------------- */
+  PP.refreshShell();
+  render();
+  PP.checkNotifications && PP.checkNotifications();
+  const prefersDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  if (prefersDark && prefersDark.addEventListener) prefersDark.addEventListener('change', e => { if (PP.raw.get('theme', null) == null) applyTheme(e.matches ? 'dark' : 'light', false); });
+})();
